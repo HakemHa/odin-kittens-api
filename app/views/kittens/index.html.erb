@@ -1,0 +1,9 @@
+<h1>Here are all the cats</h1>
+<ol>
+    <% @kittens.each do |kitten| %>
+        <li>
+            <%= link_to kitten.name, kitten_path(kitten.id) %> <%= render "kittens/delete", object: kitten %>
+        </li>
+    <% end %>
+</ol>
+<%= link_to "New Cat", new_kitten_path %>
